@@ -56,3 +56,88 @@ async function saveProduct(product) {
     await db.save(dbName, products);
     return success('', product);
 }
+
+export async function getProductById(productId){
+     const products = await db.get(dbName) ?? [];
+     if (!Array.isArray(products)) {
+        return error("Invalid Products List!");
+    }
+   let product = null;
+   for(const p of products){
+    if(p.id === productId){
+      product = p;
+      break
+    }
+   }
+    if (!product) {
+    return error("Product not found");
+  }
+
+  return success("Product found", product);
+}
+  
+export async function getProductByName(name){
+  const products = await db.get(dbName) ?? [];
+     if (!Array.isArray(products)) {
+        return error("Invalid Products List!");
+    }
+   let product = null;
+   for(const p of products){
+    if(p.name === name){
+      product = p;
+      break
+    }
+  }
+    if (!product) {
+    return error("Product not found");
+  }
+
+  return success("Product found", product);
+}
+
+export async function updateProduct(id, updatedData) {
+    const products = await db.get(dbName) ?? [];
+   let index = -1;
+
+   for (let i = 0; i < products.length; i++) {
+  if (products[i].id === productId) {
+    index = i; 
+    break;     
+  }
+}
+  if (index === -1) {
+    return error("Product not found");
+  }
+  products[index] = {
+    ...products[index],
+    ...updatedData,
+  };
+
+  await db.save(dbName, products);
+
+  return success("Product updated successfully", products[index]);
+}
+
+export async function deleteProduct(id){
+  const products = await db.get(dbName) || [];
+
+   if (!Array.isArray(products)) {
+    return error("Invalid Products List!");
+  }
+    let productFound = false;
+    for (let i = 0; i < products.length; i++) {
+    if (products[i].id === productId) {
+      products.splice(i, 1);
+      productFound = true;
+      break;
+    }
+  }
+   if (!productFound) {
+    return error("Product not found");
+  }
+
+  await db.save(dbName, products);
+
+  return success("Product deleted successfully", deletedProduct);
+}
+
