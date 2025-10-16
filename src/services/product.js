@@ -21,7 +21,7 @@ export async function addProduct(product) {
     return error("Invalid Product Quantity");
   }
 
-  if (isGreaterThanZero(product?.price)) {
+  if (!isGreaterThanZero(product?.price)) {
     return error("Price cannot be less than zero");
   }
 
